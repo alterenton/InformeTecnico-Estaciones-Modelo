@@ -57,10 +57,10 @@ local marcas = {
         capa = "12V / 12Ah"
     },
     samlex = {
-        name = "Samlex",
+        name = "SAMLEX",
         web = "https://samlex.com/",
         mode = "SEC-1230UL",
-        capa = "12V, 30A"
+        capa = "12V @ 30A"
 
     },
     felicity = {
@@ -111,10 +111,15 @@ f.variables = {
         sotano = {
             station = "PE",
             code = "KMI",
-            location = "-",
+            location = "",
+            canales = {
+                z = "HNZ",
+                n = "HNN",
+                e = "HNE"
+            },
             inicio = {
-                dia = 07,
-                mes = 05,
+                dia = 24,
+                mes = 07,
                 ano = 2024
             },
             final = fecha_mntto,
@@ -122,7 +127,7 @@ f.variables = {
             ext_tam = "GB",
             archivos = 58953,
             carpetas = 0,
-            dispone = 100
+            dispone = 97.1
         },
         azotea = {
             station = "ED",
@@ -138,7 +143,7 @@ f.variables = {
             ext_tam = "GB",
             archivos = 51269,
             carpetas = 0,
-            dispone = 100
+            dispone = 98.3
         }
     },
     -- Capitulo 5
