@@ -1,3 +1,5 @@
+
+
 from pathlib import Path
 from datetime import timedelta
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -10,6 +12,7 @@ import matplotlib.pyplot as plt
 import matplotlib.dates as mdates
 
 from obspy import read, Stream, UTCDateTime
+
 
 
 # ============================================================
@@ -52,7 +55,7 @@ HOJA_EVENTOS = "Muestra"
 # ------------------------------------------------------------
 
 CARPETA_DATOS = Path(
-    r"C:\Users\Hyerson\Documents\Informes_Mantenimientos\RPMNTTO-2026-061__Felizia\DataSotanoFelizia\Datos"
+    r"C:\Users\Hyerson\Documents\Informes_Mantenimientos\RPMNTTO-2026-062__AliagaInvent\Azotea\DataAzoteaInvent\Datos"
 )
 
 
@@ -60,7 +63,7 @@ CARPETA_DATOS = Path(
 # CARPETA DE SALIDA
 # ------------------------------------------------------------
 
-CARPETA_SALIDA = Path(__file__).resolve().parent.parent / "ondas" / "sotano"
+CARPETA_SALIDA = Path(__file__).resolve().parent.parent / "ondas" / "azotea"
 
 CARPETA_SALIDA.mkdir(
     parents=True,
@@ -395,6 +398,37 @@ def descubrir_archivos():
     )
 
     return archivos_mseed
+
+# def cargar_eventos():
+
+#     print("\n")
+#     print("=" * 70)
+#     print("RECOLECCIÓN DEL CATÁLOGO DE EVENTOS")
+#     print("=" * 70)
+
+#     df = recolectar_eventos()
+
+#     if df.empty:
+#         raise ValueError(
+#             "No se encontraron eventos sísmicos."
+#         )
+
+#     print(
+#         f"\nEventos encontrados: {len(df)}"
+#     )
+
+#     print("\nEventos que serán procesados:")
+
+#     for indice, fila in df.iterrows():
+
+#         print(
+#             f"  {indice + 1}: "
+#             f"{fila['FECHA'].strftime('%d/%m/%Y %H:%M:%S')} | "
+#             f"M{fila['MAGNITUD']:.1f} | "
+#             f"{fila['REFERENCIA']}"
+#         )
+
+#     return df
 
 
 # ============================================================

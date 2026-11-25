@@ -212,35 +212,35 @@ f.variables = {
             offset = {
                 antes = {
                     chz = {
-                        max = -3263,
-                        min = -3781,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     },
                     chn = {
-                        max = -30363,
-                        min = -30979,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     },
                     che = {
-                        max = -14532,
-                        min = -15041,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     }
                 },
                 despues = {
                     chz = {
-                        max = 279,
-                        min = -280,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     },
                     chn = {
-                        max = 136,
-                        min = -201,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     },
                     che = {
-                        max = 131,
-                        min = -132,
+                        max = 0,
+                        min = 0,
                         ext = "cts"
                     }
                 }
@@ -248,42 +248,42 @@ f.variables = {
             eficaz = {
                 extension = "cts",
                 antes = {
-                    chz = 518,
-                    chn = 616,
-                    che = 509,
+                    chz = 0,
+                    chn = 0,
+                    che = 0,
                 },
                 despues = {
-                    chz = 559,
-                    chn = 337,
-                    che = 263
+                    chz = 0,
+                    chn = 0,
+                    che = 0,
                 }
             },
             calibracion = {
                 vertical = {
                     cuentas = {
-                        max = 833565.92,
-                        min = -3408.16
+                        max = 0,
+                        min = 0,
                     },
                     aceleracion = {
-                        amp = 193.712
+                        amp = 0
                     }
                 },
                 norte = {
                     cuentas = {
-                        max = 811546.33,
-                        min = -27705.75
+                        max = 0,
+                        min = 0,
                     },
                     aceleracion = {
-                        amp = 196.211
+                        amp = 0
                     }
                 },
                 este = {
                     cuentas = {
-                        max = 820542.38,
-                        min = -12035.24
+                        max = 0,
+                        min = 0,
                     },
                     aceleracion = {
-                        amp = 194.650
+                        amp = 0
                     }
                 }
             }
@@ -292,35 +292,35 @@ f.variables = {
             offset = {
                 antes = {
                     chz = {
-                        max = 1652594,
-                        min = 1651129,
+                        max = -11400,
+                        min = -11800,
                         ext = "cts"
                     },
                     chn = {
-                        max = 15305,
-                        min = 14187,
+                        max = 21600,
+                        min = 21400,
                         ext = "cts"
                     },
                     che = {
-                        max = -6831,
-                        min = -7911,
+                        max = -64700,
+                        min = -64900,
                         ext = "cts"
                     }
                 },
                 despues = {
                     chz = {
-                        max = 1077,
-                        min = -700,
+                        max = -11600,
+                        min = -12000,
                         ext = "cts"
                     },
                     chn = {
-                        max = 554,
-                        min = -524,
+                        max = 20900,
+                        min = 20600,
                         ext = "cts"
                     },
                     che = {
-                        max = 532,
-                        min = -553,
+                        max = -65100,
+                        min = -65400,
                         ext = "cts"
                     }
                 }
@@ -328,42 +328,42 @@ f.variables = {
             eficaz = {
                 extension = "cts",
                 antes = {
-                    chz = 1465,
-                    chn = 1118,
-                    che = 1080
+                    chz = 67.167,
+                    chn = 70.954,
+                    che = 45.547
                 },
                 despues = {
-                    chz = 1777,
-                    chn = 1078,
-                    che = 1085
+                    chz = 69.430,
+                    chn = 57.225,
+                    che = 58.956
                 }
             },
             calibracion = {
                 vertical = {
                     cuentas = {
-                        max = 1848961.01,
-                        min = 1652800.52
+                        max = 200,
+                        min = -200
                     },
                     aceleracion = {
-                        amp = 46.101
+                        amp = -30.323
                     }
                 },
                 norte = {
                     cuentas = {
-                        max = 624508.81,
-                        min = 13470.37
+                        max = 100,
+                        min = -100
                     },
                     aceleracion = {
-                        amp = 141.527
+                        amp = 9.714
                     }
                 },
                 este = {
                     cuentas = {
-                        max = 483095.13,
-                        min = -6400.26
+                        max = 100,
+                        min = -100
                     },
                     aceleracion = {
-                        amp = 115.510
+                        amp = -5.309
                     }
                 }
             }

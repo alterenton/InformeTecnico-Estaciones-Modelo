@@ -145,7 +145,49 @@ df = df[df["magnitud"] >= 4.0]
 # RESULTADOS
 # ==========================================
 
-print("\nEventos encontrados:")
-print(df)
+# print("\nEventos encontrados:")
+# print(df)
 
-print("\nTotal de eventos:", len(df))
+# print("\nTotal de eventos:", len(df))
+
+
+def recolectar_eventos():
+
+    # Aquí colocas toda la lógica del primer código:
+    # 1. Obtener PATH_BACKEND.
+    # 2. Descargar los reportes por año.
+    # 3. Construir el DataFrame.
+    # 4. Procesar fechas y horas.
+    # 5. Filtrar por rango, referencia y magnitud.
+
+    # ... código de recolección que ya tienes ...
+
+    # --------------------------------------------------
+    # PREPARAR DATAFRAME PARA EL ANALIZADOR
+    # --------------------------------------------------
+
+    df = df.copy()
+
+    # Unificar fecha y hora en una sola columna
+    df["FECHA"] = pd.to_datetime(
+        df["fecha"] + " " + df["hora"],
+        errors="coerce"
+    )
+
+    # Adaptar nombres de columnas
+    df = df.rename(columns={
+        "referencia": "REFERENCIA",
+        "magnitud": "MAGNITUD"
+    })
+
+    # Seleccionar únicamente lo que necesita
+    # el segundo programa
+    df = df[
+        ["REFERENCIA", "MAGNITUD", "FECHA"]
+    ].copy()
+
+    df = df.dropna(
+        subset=["FECHA", "MAGNITUD"]
+    ).reset_index(drop=True)
+
+    return df

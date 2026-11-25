@@ -42,6 +42,7 @@ print(df_archivos.head())
 print("\nTotal de archivos identificados:", len(df_archivos))
 
 
+print("\n")
 archivo = df_archivos.iloc[0]["ruta"]
 
 st = read(str(archivo), headonly=True)
@@ -54,6 +55,7 @@ for tr in st:
     print("Duración:", tr.stats.endtime - tr.stats.starttime)
 
 
+print("\n")
 # Inspeccionar 10 archivos distribuidos en el inventario
 indices = range(0, len(df_archivos), max(1, len(df_archivos) // 10))
 
