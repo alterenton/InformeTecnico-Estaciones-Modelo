@@ -1,0 +1,685 @@
+\documentclass[a4paper, 12pt, draft]{article}
+
+\input{utilidades/preambulo.tex}
+
+\begin{document}
+
+\begin{titlepage}
+	CARATULA
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{DATOS GENERALES}
+\begin{tblr}{
+	colspec = {
+		X[1,l]
+		X[3,l]
+		X[1,l]
+	},
+	cell{2-Z}{1} = {bg=gray!10}
+}
+\SetCell[r=1,c=3]{l} DATOS GENERALES \\
+CLIENTE & \\
+PROYECTO & \SetCell[r=1,c=2]{l}\\
+DIRECCIÓN & \SetCell[r=1,c=2]{l}\\
+CONTACTO & \SetCell[r=1,c=2]{l}\\
+EMAIL / CELULAR & \SetCell[r=1,c=2]{l}\\
+CONSULTOR & Instrumentación Sísmica y Telemetría SAC - INSITEL & 20600222946 \\
+\end{tblr}
+
+\section{FECHA DE INTERVENCIÓN}
+\begin{tblr}{
+	colspec = {
+		*{4}{X[c]}
+	},
+	row{2} = {valign=m, bg=gray!10},
+	row{3} = {valign=m}
+}
+\SetCell[r=1,c=4]{l} FECHA DE INTERVENCIÓN \\
+NOMBRE DEL DOCUMENTO & FECHA PROGRAMADA & ESTADO & TIPO DE INTERVENCIÓN \\
+RPMNTTO-2026-0\luaexec{tex.sprint(f.variables.caratula.nro)} &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} &
+Ejecutado &
+Mantenimiento Preventivo \\		
+\end{tblr}
+
+\section{DESCRIPCIÓN DE LOS INSTRUMENTOS}
+\begin{longtblr}{
+	colspec = {
+		X[1,l]
+		X[3,l]
+	},
+	row{2} = {bg=SuCielo},
+	cell{3-5}{1} = {bg=gray!10},
+	row{Y} = {bg=gray!25}
+}
+\SetCell[r=1,c=2]{l} DESCRIPCIÓN DEL INSTRUMENTO \\
+\SetCell[r=1,c=2]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+MARCA & \luaexec{tex.sprint(f.variables.descripcion.sotano.marca)} \\
+MODELO & \luaexec{tex.sprint(f.variables.descripcion.sotano.modelo)} \\
+SERIE & \luaexec{tex.sprint(f.variables.descripcion.sotano.serie)} \\
+\SetCell[r=1,c=2]{l} OBSERVACIONES \\
+\SetCell[r=1,c=2]{l, 16cm} \begin{itemize}
+	\item Acelerógrafos triaxiales con \luaexec{tex.sprint(f.variables.descripcion.sotano.tecnologia)} de transductores capacitivos
+	\item Topología triaxial - ortogonal
+	\item Módulos de registro y sensores de aceleración integrados
+\end{itemize}
+\end{longtblr}
+
+\section{DISPONIBILIDAD DE LOS DATOS}
+\begin{longtblr}{
+    colspec = {
+        X[1.25,c]
+        *{3}{X[1,c]}
+        *{3}{X[1,c]}
+    },
+    row{2,Y} = {bg=SuCielo},
+    row{3-5} = {font=\small},
+    row{3} = {bg=gray!10},
+    row{6} = {bg=gray!25}
+}
+\SetCell[r=1,c=7]{l} DATOS GEOFÍSICOS \\
+\SetCell[r=1,c=7]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+CÓDIGO & SAMPLING & FORMATO & REGISTRO & FECHA & INICIO DATA & FINAL DATA \\
+\SetCell[r=2,c=1]{c}
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.station)}.\luaexec{tex.sprint(f.variables.disponibilidad.sotano.code)}.\luaexec{tex.sprint(f.variables.disponibilidad.sotano.location)} &
+\SetCell[r=2,c=1]{c} 100 &
+\SetCell[r=2,c=1]{c} miniSEED &
+\SetCell[r=2,c=1]{c} Continuo &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} &
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.dia)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.mes)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.anio)} &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} \\
+&&&&
+\luaexec{tex.sprint(f.variables.fecha.doy)} &
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.doy)} &
+\luaexec{tex.sprint(f.variables.fecha.doy)} \\
+\SetCell[r=1,c=7]{l} OBSERVACIONES \\
+\SetCell[r=1,c=7]{l, 17.5cm} \begin{itemize}
+	\item Se descargó un total de \luaexec{tex.sprint(f.variables.disponibilidad.sotano.tamanio)} de data sísmica en modo continuo donde hubo \luaexec{tex.sprint(f.variables.disponibilidad.sotano.archivos)} archivos y \luaexec{tex.sprint(f.variables.disponibilidad.sotano.carpetas)} carpetas correspondientes al período de \luaexec{tex.sprint(f.variables.disponibilidad.sotano.dias)} días [ \luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.dia)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.mes)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.anio)} al \luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} ].
+	\item La información de la data registrada obtuvo una disponibilidad del x \unit{\percent}.
+	\item Se hace entrega de la data copiada a través de un enlace para el ingreso mediante acceso remoto a la nube y su descarga correspondiente si el cliente lo requiere.
+	\item {\bfseries\color{SuAzul} A solicitud del IGP, se deja TODO el registro de la información sísmica para que la entidad reguladora realice el procedimiento de descarga de la información y liberación de memoria.}
+\end{itemize} \\
+\SetCell[r=1,c=7]{l} ENLACE DE DESCARGA \\
+\SetCell[r=1,c=7]{l} \luaexec{tex.sprint(f.variables.disponibilidad.enlace)} \\
+\end{longtblr}
+
+\section{ESTADO DEL SISTEMA DE SUMINISTRO ELÉCTRICO}
+\begin{longtblr}{
+	colspec = {X[1.5,l] *{3}{X[1.75,c]}},
+	row{9,16,23} = {valign=m},
+	row{2} = {bg=SuCielo},
+	row{3,10,17} = {bg=gray!25},
+	cell{4-9,11-16,18-23}{1} = {bg=gray!10},
+	cell{7,14,21}{2-4} = {bg=gray!10}
+}
+\SetCell[r=1,c=4]{l} SISTEMA DE SUMINISTRO ELÉCTRICO \\
+\SetCell[r=1,c=4]{l} ESTACIÓN \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\SetCell[r=1,c=4]{l} FUENTE CONMUTADA O SWITCHING \\
+MARCA &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.fuente.marca)} \\
+MODELO &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.fuente.modelo)} \\
+CAPACIDAD &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.fuente.capacidad)} \\
+\SetCell[r=2,c=1]{l} MEDICIONES & VOLTAJE DE ENTRADA & VOLTAJE DE SALIDA & AJUSTE DE REGULACIÓN \\
+&
+\luaexec{tex.sprint(f.variables.suministro.sotano.fuente.vin)} \unit{\volt} &
+\luaexec{tex.sprint(f.variables.suministro.sotano.fuente.vout)} \unit{\volt} &
+\luaexec{tex.sprint(math.abs(13.5-f.variables.suministro.sotano.fuente.vout))} \unit{\volt} \\
+OBSERVACIONES &
+\SetCell[r=1,c=3]{l, 13cm} \begin{itemize}
+	\item La fuente conmutada presenta un funcionamiento estable y acorde con las condiciones normales de operación. Durante la inspección no se identificaron indicios de sobrecalentamiento, sobretensión o sobrecorriente, manteniéndose los parámetros eléctricos evaluados dentro de los valores esperados.
+\end{itemize}\\
+\SetCell[r=1,c=4]{l} CONTROLADOR DE CARGA \\
+MARCA &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.controlador.marca)} \\
+MODELO &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.controlador.modelo)} \\
+CAPACIDAD &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.controlador.capacidad)} \\
+\SetCell[r=2,c=1]{l} MEDICIONES & VOLTAJE DE ENTRADA & VOLTAJE A LA BATERÍA & VOLTAJE EN LA CARGA \\
+&
+\luaexec{tex.sprint(f.variables.suministro.sotano.controlador.vin)} \unit{\volt} &
+\luaexec{tex.sprint(f.variables.suministro.sotano.controlador.vbat)} \unit{\volt} &
+\luaexec{tex.sprint(f.variables.suministro.sotano.controlador.vcar)} \unit{\volt} \\
+OBSERVACIONES &
+\SetCell[r=1,c=3]{l, 13cm} \begin{itemize}
+	\item El controlador de carga se encuentra operativo y cumple adecuadamente su función de regulación y gestión de la alimentación del sistema. Su funcionamiento permite mantener una fuente de energía de respaldo disponible, contribuyendo a la continuidad operativa del equipo ante eventuales interrupciones de la alimentación principal.
+	% \item El controlador de carga es un circuito interno de la fuente conmutada, cumple adecuadamente su función de regulación y gestión de la alimentación al sistema. Este permite mantener una fuente de energía de respaldo disponible, contribuyendo a la continuidad operativa del equipo ante eventuales interrupciones del suministro comercial.
+\end{itemize}\\
+\SetCell[r=1,c=4]{l} BATERÍA DE ENERGÍA \\
+MARCA &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.bateria.marca)} \\
+MODELO &
+\SetCell[r=1,c=3]{l} \luaexec{tex.sprint(f.variables.suministro.sotano.bateria.modelo)} \\
+CAPACIDAD &
+\SetCell[r=1,c=3]{l, 13cm} Banco de \luaexec{tex.sprint(f.variables.suministro.sotano.bateria.nro_bat)} baterías conectadas en \luaexec{tex.sprint(f.variables.suministro.sotano.bateria.arreglo)} con una capacidad total de \luaexec{tex.sprint(f.variables.suministro.sotano.bateria.capa_tota)} \\
+\SetCell[r=2,c=1]{l} MEDICIONES & VOLTAJE INICIAL DE DESCARGA & TIEMPO DE DESCARGA & VOLTAJE FINAL DE DESCARGA \\
+&
+\luaexec{tex.sprint(f.variables.suministro.sotano.bateria.vini)} \unit{\volt} &
+\luaexec{tex.sprint(f.variables.suministro.sotano.bateria.tiempo_descarga)} \unit{\minute} &
+\luaexec{tex.sprint(f.variables.suministro.sotano.bateria.vfin)} \unit{\volt} \\
+OBSERVACIONES &
+\SetCell[r=1,c=3]{l, 13cm} \begin{itemize}
+	\item Las baterías se encuentran en condiciones adecuadas para el servicio, manteniendo disponibilidad para suplir energía de respaldo al sistema ante una eventual interrupción del suministro comercial. Durante la inspección no se identificaron anomalías que comprometan su funcionamiento.
+	% \item Debido a la antiguedad de la batería, se recomienda su reemplazo para garantizar la continuidad del suministro eléctrico y evitar posibles fallas en el sistema. La batería actual ha mostrado signos de desgaste y disminución acelerada de su capacidad, lo que podría afectar la eficiencia del sistema de respaldo.
+\end{itemize} \\
+\end{longtblr}
+
+\section{ESTADO DEL SENSOR INTERNO}
+\begin{longtblr}{
+	colspec = {X[1.5,l]*{6}{X[1.5,c]}},
+	row{6,7,10,11} = {valign=m},
+	row{2} = {bg=SuCielo},
+	row{3,8,12} = {bg=gray!25},
+	cell{4-5,9}{2-7} = {bg=gray!10},
+	cell{6-7,10-11}{1} = {bg=gray!10}
+}
+\SetCell[r=1,c=7]{l} ESTADO DEL SENSOR INTERNO \\
+\SetCell[r=1,c=7]{l} ACELERÓGRAFO x \\
+\SetCell[r=1,c=7]{l} CENTRADO DE MASA EN LOS TRES CANALES \\
+\SetCell[r=2,c=1]{c} &
+\SetCell[r=1,c=3]{c} ANTES DEL MANTENIMIENTO &&&
+\SetCell[r=1,c=3]{c} DESPUÉS DEL MANTENIMIENTO \\
+& Ch Z & Ch N & Ch E & Ch Z & Ch N & Ch E \\
+NIVEL DE OFFSET &
+x &
+x &
+x &
+x &
+x &
+x \\
+VALOR EFICAZ RMS &
+x &
+x &
+x &
+x &
+x &
+x \\
+\SetCell[r=1,c=7]{l} CALIBRACIÓN DEL SENSOR \\
+& \SetCell[r=1,c=2]{c} FORMA DE ONDA &&
+\SetCell[r=1,c=2]{c} AMPLITUD &&
+\SetCell[r=1,c=2]{c} FRECUENCIA \\
+SEÑAL DE CALIBRACIÓN &
+\SetCell[r=1,c=2]{c} x &&
+\SetCell[r=1,c=2]{c} \qty{1.0}{\volt} &&
+\SetCell[r=1,c=2]{c} \qty{0.25}{\hertz} \\
+SEÑAL CORREGIDA PROMEDIO &
+\SetCell[r=1,c=2]{c} x &&
+\SetCell[r=1,c=2]{c} x &&
+\SetCell[r=1,c=2]{c} \qty{0.25}{\hertz} \\
+\SetCell[r=1,c=7]{l} OBSERVACIONES \\
+\SetCell[r=1,c=7]{l, 17cm} \begin{itemize}
+	\item Ajuste del nivel de offset en los tres canales, el valor promedio en cada canal se debería de encontrar por debajo del umbral de disparo [\qty{1}{\percent g} = \qty{10}{\milli g}].
+	\item Con el archivo de calibración se procedió a realizar la corrección instrumental y verificar su valor en cuentas, siendo los valores en cada eje los siguientes:
+	\begin{itemize}
+		\item VERTICAL: [ x ; x ] - Amplitud: x
+		\item NORTE SUR: [ x ; x ] - Amplitud: x
+		\item ESTE OESTE: [ x ; x ] - Amplitud: x
+	\end{itemize}
+	\item Con el espectrograma se obtiene la frecuencia de la onda x registrada en \qty{0.25}{\hertz}.
+	\item Para la reconstrucción de la señal en términos de aceleración se utilizó la respuesta instrumental mostrada en el <Apartado \ref{sec:formato}: Formato de Polos y Ceros>~de este informe.
+\end{itemize}
+% ---------
+\end{longtblr}
+
+% \csvautolongtabularray[
+% 	separator = semicolon,
+% 	range = 2-,
+% 	table head = {
+% 		\SetCell[c=7]{l} ESTADO DEL SENSOR INTERNO \\
+% 		\SetCell[c=7]{l} ACELERÓGRAFO x \\
+% 		\SetCell[c=7]{l} VALIDACIÓN CON SISMOS REGISTRADOS \\
+% 		\SetCell[r=2]{c} Ev. & \SetCell[r=2]{c} Referencia & \SetCell[r=2]{c} Mg. & \SetCell[r=2]{c} Hora & \SetCell[c=3]{c} PGA (\unit{\milli\meter\per\square\second}) \\
+% 		&&&& E-W & N-S & V \\
+% 	},
+% 	table foot = {
+% 		\SetCell[c=7]{l} OBSERVACIONES \\
+% 		\SetCell[c=7]{l, 17cm} \begin{itemize}
+% 		\item Se presentan los sismos publicados por el Instituto Geofísico del Perú - IGP durante el período de descarga superiores a 4.0 ML.
+% 		\item Se observa que el sismo más significativo registrado dentro del período de descarga ha sido el acontecido en el x a x con un impacto de x ML.
+% 		\item Las formas de onda de los acelerogramas se presentan en el <Apartado \ref{sec:formas}: Formas de Onda>
+% 		\end{itemize} \\
+% 	}
+% ]{ondas/sotano/pga.csv}[
+% 	colspec = {
+% 		X[0.5,c]
+% 		X[5,c]
+% 		X[0.5,c]
+% 		X[1.25,c]
+% 		*{3}{X[0.5,c]}
+% 	},
+% 	row{2} = {bg=SuCielo},
+% 	row{3,Y} = {bg=gray!25},
+% 	row{4-5} = {bg=gray!10},
+% 	cell{every[2]{7}{-3}}{1-Z} = {bg=gray!5}
+% ]
+
+\section{ESTADO DE LOS DISPOSITIVOS DE ALMACENAMIENTO}
+\begin{longtblr}{
+	colspec = {*{5}{X[c]}},
+	row{4,7} = {valign=m},
+	row{2,Y} = {bg=SuCielo},
+	row{3,6} = {bg=gray!25},
+	row{4,7} = {bg=gray!10}
+}
+\SetCell[c=5]{l} ESTADO DE LOS DISPOSITIVOS DE ALMACENAMIENTO \\
+\SetCell[c=5]{l} ACELERÓGRAFO x \\
+\SetCell[c=5]{l} MEMORIA EXTERNA: DISCO 01 \\
+TIPO DE MEMORIA & DATA LIBRE & CAPACIDAD DE LA UNIDAD & PORCENTAJE UTILIZADO PRE-MNTTO & PORCENTAJE DISPONIBLE POST-MNTTO \\
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.memoria)} &
+x &
+x &
+x &
+x \\
+\SetCell[c=5]{l} MEMORIA INTERNA: DISCO 02 \\
+TIPO DE MEMORIA & DATA LIBRE & CAPACIDAD DE LA UNIDAD & PORCENTAJE UTILIZADO PRE-MNTTO & PORCENTAJE DISPONIBLE POST-MNTTO \\
+x &
+x &
+x &
+x &
+x \\
+\SetCell[c=5]{l} OBSERVACIONES \\
+\SetCell[c=5]{l, 17.5cm} \begin{itemize}
+	\item Se descargó la información (data sísmica) en registro continuo de la memoria extraíble y memoria interna de los acelerógrafos.
+	\item {\bfseries\color{SuAzul} A solicitud del IGP, se deja TODO el registro de la información sísmica para que la entidad reguladora realice el procedimiento de descarga de la información y liberación de memoria.}
+	\item La data descargada en modo continuo de la unidad de almacenamiento se copió en la nube para el acceso remoto del cliente. Para el ingreso a la data se entrega un enlace para su descarga.
+	\item Se habilitó la grabación en la memoria extraíble ``x'' como unidad prioritaria.
+	\item Se verificó la continuidad de la data descargada.
+	\item Los dispositivos de almacenamiento se dejaron operativos y en modo de adquisición.
+	\item La memoria interna es de tipo circular, es decir, al llegar al límite de su capacidad, se sobrescribe la data más antigua, el propósito de esta unidad es tener un respaldo en almacenamiento de apróx. 2 meses cuando la memoria extraíble llega al límite de su capacidad.
+\end{itemize}
+\end{longtblr}
+
+\section{ESTADO DEL SISTEMA DE TIEMPO}
+\begin{longtblr}{
+	colspec = {*{4}{X[c]}},
+	row{2} = {bg=SuCielo},
+	row{Y} = {bg=gray!25},
+	row{3,5} = {bg=gray!10, valign=m}
+}
+\SetCell[c=4]{l} ESTADO DEL SISTEMA DE TIEMPO GNSS \\
+\SetCell[c=4]{l} ACELERÓGRAFO x \\
+ESTADO & ENGANCHE SATELITAL & INCERTIDUMBRE & MODO DE ENCENDIDO \\
+Operativo &
+x GNSS &
+x \unit{\micro\second} &
+Duty Cycled \\
+TIPO DE COORDENADAS & LATITUD & LONGITUD & ALTITUD \\
+Geográficas &
+x \unit{S} &
+x \unit{W} &
+x \unit{msnm} \\
+% ---------
+\SetCell[c=4]{l} OBSERVACIONES \\
+\SetCell[c=4]{l, 17.5cm} \begin{itemize}
+	\item Las antenas GNSS están recibiendo correctamente las señales satelitales, sincronizando correctamente al acelerógrafo, los parámetros de tiempo UTC y ubicación.
+	\item Los empalmes de los conectores TNC (hacia la antena) y BNC (hacia el acelerógrafo) se encuentran en buen estado.
+\end{itemize}
+\end{longtblr}
+
+\section{IMÁGENES DE REFERENCIA}
+\subsection{ESTACIÓN ACELEROMÉTRICA \MakeUppercase{\luadirect{tex.sprint(f.variables.descripcion.sotano.ubicacion)}}}
+\subsubsection{DATOS DISPONIBLES}
+\begin{longtblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{4} = {bg=gray!25},
+}
+DATOS DISPONIBLES \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\adjincludegraphics[width=\linewidth]{graficas/sotano/disponibilidad} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item De acuerdo al escaneo de información de datos en el período descargado [x al x] disponemos del x.
+\end{itemize}
+\end{longtblr}
+\subsubsection{APRECIACIÓN FÍSICA}
+\begin{tblr}{
+	colspec={XX},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+	row{4,5} = {halign=c}
+}
+\SetCell[c=2]{l} APRECIACIÓN FÍSICA \\
+\SetCell[c=2]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\SetCell[c=2]{l} EXTERIOR DEL ACELERÓGRAFO \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/acelerografo (1)} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/acelerografo (2)} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/acelerografo (3)} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/acelerografo (4)} \\
+\SetCell[c=2]{l} OBSERVACIONES \\
+\SetCell[c=2]{l, 17.5cm} \begin{itemize}
+	\item El acelerógrafo se encontró en buenas condiciones, con todos sus periféricos operando con normalidad: sistema de energía, receptor GNSS y tarjeta de red.
+	\item El acelerógrafo se encuentra correctamente anclado a la base de concreto y nivelado respecto al plano horizontal.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={XX},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+	row{4,5} = {halign=c}
+}
+\SetCell[c=2]{l} APRECIACIÓN FÍSICA \\
+\SetCell[c=2]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\SetCell[c=2]{l} ELEMENTOS DE LA ESTACIÓN \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/estacion (1)} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/estacion (2)} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/estacion (3)} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/estacion (4)} \\
+\SetCell[c=2]{l} OBSERVACIONES \\
+\SetCell[c=2]{l, 17.5cm} \begin{itemize}
+	\item El exterior del ambiente se encuentra en buenas condiciones físicas también las obras civiles dentro del ambiente: base de concreto y canalizado conduit.
+	\item Los componentes del sistema o estación sísmica se encuentran en buen estado físico, es decir, cajas de paso, tablero de distribución y componentes internos.
+\end{itemize}
+\end{tblr}
+\subsubsection{COMPONENTES DE ENERGIZACIÓN}
+\begin{tblr}{
+	colspec = {XX},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+	row{4,5} = {halign=c}
+}
+\SetCell[c=2]{l} COMPONENTES DE ENERGIZACIÓN \\
+\SetCell[c=2]{l} ESTACIÓN \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\SetCell[c=2]{l} MEDICIÓN DE PARÁMETROS ELÉCTRICOS EN EL TABLERO DE DISTRIBUCIÓN \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion1} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion2} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion3} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion4} \\
+\SetCell[c=2]{l} OBSERVACIONES \\
+\SetCell[c=2]{l, 17.5cm} \begin{itemize}
+	\item Medición de parámetros eléctricos en el sistema de suministro eléctrico de respaldo: entrada y salida de la fuente conmutada, así mismo, la entrada y salida del controlador de carga.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec = {XX},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+\SetCell[c=2]{l} COMPONENTES DE ENERGIZACIÓN \\
+\SetCell[c=2]{l} ESTACIÓN \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\SetCell[c=2]{l} MEDICIÓN DE PARÁMETROS ELÉCTRICOS EN EL TABLERO DE DISTRIBUCIÓN \\
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion5} &
+\adjincludegraphics[width=\linewidth, height=7.5cm, angle=0]{fotos/sotano/energizacion6} \\
+\SetCell[c=2]{l} OBSERVACIONES \\
+\SetCell[c=2]{l, 17.5cm} \begin{itemize}
+	\item Prueba de descarga: se desconecta la tensión de entrada 220 VAC por un período prudente para verificar que el banco de baterías sostenga la carga con un valor superior al nominal.
+	\item Se realiza la interpretación basado en el tiempo transcurrido con la tensión registrada en el momento, así podemos identificar el estado de salud actual de las baterías.
+\end{itemize}
+\end{tblr}
+\subsubsection{SEÑALES DEL SENSOR}
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+NIVELACIÓN MECÁNICA EN EL HORIZONTAL \\
+\SetCell{c} \adjincludegraphics[height=7.5cm]{fotos/sotano/nivelacion1} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{fotos/sotano/nivelacion2} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Se niveló la horizontal del acelerógrafo mediante el perno de anclaje y la burbuja de nivelación. Se verificó que el sensor de aceleración se encuentra en la horizontal, con una inclinación menor a 0.5 grados.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+NIVEL DE OFFSET DE CADA CANAL ANTES Y DESPUÉS DEL MANTENIMIENTO \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{pantallazos/sotano/offset1} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{pantallazos/sotano/offset2} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Superior: Offset incial
+	\item Inferior: Offset final
+	\item Se centró la masa del sensor de aceleración en los tres canales.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+ESTIMULACIÓN CON GOLPES CERCA DE LA BASE DE CONCRETO \\
+\adjincludegraphics[width=\linewidth]{pantallazos/sotano/estimulo1} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Se estimuló el sensor con pequeños golpes cerca de la base de concreto, y se observó que el sensor responde correctamente a la excitación. Se valida el funcionamiento del sensor de aceleración.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+CALIBRACIÓN DEL ACELERÓGRAFO - INYECCIÓN DE LA SEÑAL DE CALIBRACIÓN [OUTPUT - Cuentas] \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{pantallazos/sotano/calibracion1} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{graficas/sotano/cuentas} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Superior: Señal de calibración inyectada vía software desde el acelerógrafo (forma de onda: x de Amplitud 1VDC y Frecuencia 0.25Hz)
+	\item Inferior: Señal censada y registrada por el acelerógrafo. Se valida la calibración reconstruyendo la señal registrada en términos de cuentas.
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+CALIBRACIÓN DEL ACELERÓGRAFO - INYECCIÓN DE LA SEÑAL DE CALIBRACIÓN [OUTPUT - \unit{\centi\meter\per\square\second}] \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{pantallazos/sotano/calibracion1} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{graficas/sotano/aceleracion} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Superior: Señal de calibración inyectada vía software desde el acelerógrafo (forma de onda: x de Amplitud 1VDC y Frecuencia 0.25Hz)
+	\item Inferior: Señal censada y registrada por el acelerógrafo. Se valida la calibración reconstruyendo la señal registrada en términos de aceleración [\unit{\centi\meter\per\square\second}]
+\end{itemize}
+\end{tblr}
+\newpage
+\begin{tblr}{
+	colspec={X},
+	row{2} = {bg=SuCielo},
+	row{3,Y} = {bg=gray!25},
+}
+SEÑALES DEL SENSOR \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+CALIBRACIÓN DEL ACELERÓGRAFO - INYECCIÓN DE LA SEÑAL DE CALIBRACIÓN [ESPECTROGRAMA] \\
+\adjincludegraphics[width=\linewidth]{graficas/sotano/espectrograma} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item El espectrograma es un gráfico tridimensional en 2D que muestra cómo cambian las frecuencias de la señal a lo largo del tiempo.
+	\item El eje X representa el tiempo, el eje Y la frecuencia y el nivel de color o brillo indica la energía o amplitud de esa frecuencia.
+	\item Permite identificar exactamente que frecuencia está presente, la ocurrencia e intensidad; lo que facilita la detección de componentes sismológicos.
+\end{itemize}
+\end{tblr}
+\subsubsection{SITUACIÓN FINAL}
+\begin{tblr}{
+colspec={X},
+row{2} = {bg=SuCielo},
+row{Y} = {bg=gray!25},
+}
+SITUACIÓN FINAL \\
+ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+\adjincludegraphics[width=\linewidth]{pantallazos/sotano/final1.png} \\
+OBSERVACIONES \\
+\begin{itemize}
+	\item Vista general del equipo ubicado en el \luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)} al culminar el mantenimiento.
+	\item Pestaña de resumen en la interfaz gráfica de Usuario - Web GUI.
+\end{itemize}
+\end{tblr}
+
+\section{FORMATO DE POLOS Y CEROS}
+\label{sec:formato}
+\subsection{ESTACIÓN ACELEROMÉTRICA \MakeUppercase{\luadirect{tex.sprint(f.variables.descripcion.sotano.ubicacion)}}}
+\subsubsection{RESPUESTA INSTRUMENTAL CANAL Z VERTICAL}
+\begin{longtblr}{
+	colspec = {ll},
+	vlines  = 0pt,
+	hlines  = 0pt,
+	row{1}  = {bg=white, fg=black},
+	cells = {font=\ttfamily}
+}
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+* NETWORK (KNETWK)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.station)} \\
+* STATION (KSTNM)   & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.code)} \\
+* LOCATION (KHOLE)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.location)} \\
+* CHANNEL (KCMPNM)  & : HNZ \\
+* CREATED           & : --- \\
+* START             & : --- \\
+* END               & : 2599-12-31T23:59:59 \\
+* DESCRIPTION       & : x \\
+* LATITUDE          & : x \\
+* LONGITUDE         & : x \\
+* ELEVATION         & : x \\
+* DEPTH             & : 0.0 \\
+* SAMPLE RATE       & : 100.0 \\
+* INPUT UNIT        & : M \\
+* OUTPUT UNIT       & : COUNTS \\
+* INSTTYPE          & : DC to 430 Hz, 20V differential full scale \\
+* INSTGAIN          & : \num{5.1e-1} (V/M/S**2) \\
+* COMMENT           & : x \\
+* SENSITIVITY       & : \num{2.04e5} (COUNT/M/S**2) \\
+* A0                & : \num{1.00725e18} \\
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+\SetCell[c=2]{l} ZEROS 3 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.150000e+02+0.000000e+00 \\
+\SetCell[c=2]{l} POLES 6 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02+3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02-3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03+2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03-2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03+4.946000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03-4.946000e+03 \\
+\SetCell[c=2]{l} CONSTANT +2.055759e+23 \\
+\end{longtblr}
+\subsubsection{RESPUESTA INSTRUMENTAL CANAL Y NORTE SUR}
+\begin{longtblr}{
+	colspec = {ll},
+	vlines  = 0pt,
+	hlines  = 0pt,
+	row{1}  = {bg=white, fg=black},
+	cells = {font=\ttfamily}
+}
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+* NETWORK (KNETWK)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.station)} \\
+* STATION (KSTNM)   & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.code)} \\
+* LOCATION (KHOLE)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.location)} \\
+* CHANNEL (KCMPNM)  & : HNN \\
+* CREATED           & : --- \\
+* START             & : --- \\
+* END               & : 2599-12-31T23:59:59 \\
+* DESCRIPTION       & : x \\
+* LATITUDE          & : x \\
+* LONGITUDE         & : x \\
+* ELEVATION         & : x \\
+* DEPTH             & : 0.0 \\
+* SAMPLE RATE       & : 100.0 \\
+* INPUT UNIT        & : M \\
+* OUTPUT UNIT       & : COUNTS \\
+* INSTTYPE          & : DC to 430 Hz, 20V differential full scale \\
+* INSTGAIN          & : \num{5.1e-1} (V/M/S**2) \\
+* COMMENT           & : x \\
+* SENSITIVITY       & : \num{2.04e5} (COUNT/M/S**2) \\
+* A0                & : \num{1.00725e18} \\
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+\SetCell[c=2]{l} ZEROS 3 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.150000e+02+0.000000e+00 \\
+\SetCell[c=2]{l} POLES 6 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02+3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02-3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03+2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03-2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03+4.946000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03-4.946000e+03 \\
+\SetCell[c=2]{l} CONSTANT +2.055759e+23 \\
+\end{longtblr}
+\subsubsection{RESPUESTA INSTRUMENTAL CANAL X ESTE OESTE}
+\begin{longtblr}{
+	colspec = {ll},
+	vlines  = 0pt,
+	hlines  = 0pt,
+	row{1}  = {bg=white, fg=black},
+	cells = {font=\ttfamily}
+}
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+* NETWORK (KNETWK)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.station)} \\
+* STATION (KSTNM)   & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.code)} \\
+* LOCATION (KHOLE)  & : \luaexec{tex.sprint(f.variables.disponibilidad.sotano.location)} \\
+* CHANNEL (KCMPNM)  & : HNE \\
+* CREATED           & : --- \\
+* START             & : --- \\
+* END               & : 2599-12-31T23:59:59 \\
+* DESCRIPTION       & : x \\
+* LATITUDE          & : x \\
+* LONGITUDE         & : x \\
+* ELEVATION         & : x \\
+* DEPTH             & : 0.0 \\
+* SAMPLE RATE       & : 100.0 \\
+* INPUT UNIT        & : M \\
+* OUTPUT UNIT       & : COUNTS \\
+* INSTTYPE          & : DC to 430 Hz, 20V differential full scale \\
+* INSTGAIN          & : \num{5.1e-1} (V/M/S**2) \\
+* COMMENT           & : x \\
+* SENSITIVITY       & : \num{2.04e5} (COUNT/M/S**2) \\
+* A0                & : \num{1.00725e18} \\
+\SetCell[c=2]{l} * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * \\
+\SetCell[c=2]{l} ZEROS 3 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}+0.000000e+00 +0.000000e+00 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.150000e+02+0.000000e+00 \\
+\SetCell[c=2]{l} POLES 6 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02+3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-9.770000e+02-3.280000e+02 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03+2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-1.486000e+03-2.512000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03+4.946000e+03 \\
+\SetCell[c=2]{l} \hspace{1cm}-5.736000e+03-4.946000e+03 \\
+\SetCell[c=2]{l} CONSTANT +2.055759e+23 \\
+\end{longtblr}
+
+\section{FORMAS DE ONDA}
+\label{sec:formas}
+% \subsection{ESTACIÓN ACELEROMÉTRICA x}
+% \csvreader[
+% 	head to column names,
+% 	separator=semicolon
+% ]{ondas/sotano/pga.csv}{}{
+% 	\subsubsection*{Evento \Evento}
+% 	\begin{figure}[H]
+% 		\centering
+% 		\adjincludegraphics[height=10cm]{ondas/sotano/evento_\Evento_180min.pdf}
+% 	\end{figure}
+% 	\begin{figure}[H]
+% 		\centering
+% 		\adjincludegraphics[height=10cm]{ondas/sotano/evento_\Evento_10min.pdf}
+% 	\end{figure}
+% }
+
+
+
+\end{document}
