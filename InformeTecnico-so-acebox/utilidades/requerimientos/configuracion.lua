@@ -32,7 +32,7 @@ local configuracion = {
             }
         }
     },
-
+    -- Obtenido de las fotos tomadas en las etapas de alimentación de la estación.
     suministro = {
         sotano = {
             fuente = {
@@ -53,13 +53,6 @@ local configuracion = {
         }
     },
 
-    dispositivos = {
-        sotano = {
-            interna = {
-                libre = 15526.67
-            }
-        }
-    }
 }
 
 return configuracion

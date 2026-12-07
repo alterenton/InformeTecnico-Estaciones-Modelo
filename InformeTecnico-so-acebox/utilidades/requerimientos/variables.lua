@@ -1,4 +1,6 @@
 local configuracion = require("utilidades.requerimientos.configuracion")
+local dispositivos = require("utilidades.requerimientos.dispositivos")
+local sistema = require("utilidades.requerimientos.sistema")
 local memorias = require("utilidades.requerimientos.memorias")
 local marcas = require("utilidades.requerimientos.marcas")
 local tecnologias = require("utilidades.requerimientos.tecnologias")
@@ -74,8 +76,26 @@ local variables = {
     dispositivos = {
         sotano = {
             interna = {
+                memoria = memorias.emmc,
+                libre = dispositivos.interna.libre,
+                total = dispositivos.interna.total,
+                porcentaje_libre = dispositivos.interna.porcentaje_libre
+            },
+            externa = {
                 memoria = memorias.usb,
+                libre = dispositivos.externa.libre,
+                total = dispositivos.externa.total,
+                porcentaje_libre = dispositivos.externa.porcentaje_libre
             }
+        }
+    },
+
+    sistema = {
+        sotano = {
+            latitud = sistema.latitud,
+            longitud = sistema.longitud,
+            altitud = sistema.altitud,
+            satelites = sistema.satelites
         }
     }
 }

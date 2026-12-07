@@ -1,4 +1,4 @@
-\documentclass[a4paper, 12pt, draft]{article}
+\documentclass[a4paper, 12pt, final]{article}
 
 \input{utilidades/preambulo.tex}
 
@@ -267,27 +267,27 @@ SEÑAL CORREGIDA PROMEDIO &
 	row{4,7} = {bg=gray!10}
 }
 \SetCell[c=5]{l} ESTADO DE LOS DISPOSITIVOS DE ALMACENAMIENTO \\
-\SetCell[c=5]{l} ACELERÓGRAFO x \\
+\SetCell[c=5]{l} ACELERÓGRAFO \MakeUppercase{\luadirect{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
 \SetCell[c=5]{l} MEMORIA EXTERNA: DISCO 01 \\
 TIPO DE MEMORIA & DATA LIBRE & CAPACIDAD DE LA UNIDAD & PORCENTAJE UTILIZADO PRE-MNTTO & PORCENTAJE DISPONIBLE POST-MNTTO \\
 \luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.memoria)} &
-x &
-x &
-x &
-x \\
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.libre)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.total)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.porcentaje_libre)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.interna.porcentaje_libre)} \\
 \SetCell[c=5]{l} MEMORIA INTERNA: DISCO 02 \\
 TIPO DE MEMORIA & DATA LIBRE & CAPACIDAD DE LA UNIDAD & PORCENTAJE UTILIZADO PRE-MNTTO & PORCENTAJE DISPONIBLE POST-MNTTO \\
-x &
-x &
-x &
-x &
-x \\
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.memoria)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.libre)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.total)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.porcentaje_libre)} &
+\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.porcentaje_libre)} \\
 \SetCell[c=5]{l} OBSERVACIONES \\
 \SetCell[c=5]{l, 17.5cm} \begin{itemize}
 	\item Se descargó la información (data sísmica) en registro continuo de la memoria extraíble y memoria interna de los acelerógrafos.
 	\item {\bfseries\color{SuAzul} A solicitud del IGP, se deja TODO el registro de la información sísmica para que la entidad reguladora realice el procedimiento de descarga de la información y liberación de memoria.}
 	\item La data descargada en modo continuo de la unidad de almacenamiento se copió en la nube para el acceso remoto del cliente. Para el ingreso a la data se entrega un enlace para su descarga.
-	\item Se habilitó la grabación en la memoria extraíble ``x'' como unidad prioritaria.
+	\item Se habilitó la grabación en la memoria extraíble ``\luaexec{tex.sprint(f.variables.dispositivos.sotano.externa.memoria)}'' como unidad prioritaria.
 	\item Se verificó la continuidad de la data descargada.
 	\item Los dispositivos de almacenamiento se dejaron operativos y en modo de adquisición.
 	\item La memoria interna es de tipo circular, es decir, al llegar al límite de su capacidad, se sobrescribe la data más antigua, el propósito de esta unidad es tener un respaldo en almacenamiento de apróx. 2 meses cuando la memoria extraíble llega al límite de su capacidad.
@@ -305,14 +305,14 @@ x \\
 \SetCell[c=4]{l} ACELERÓGRAFO x \\
 ESTADO & ENGANCHE SATELITAL & INCERTIDUMBRE & MODO DE ENCENDIDO \\
 Operativo &
-x GNSS &
-x \unit{\micro\second} &
+\luaexec{tex.sprint(f.variables.sistema.sotano.satelites)} GNSS &
+NA \unit{\micro\second} &
 Duty Cycled \\
 TIPO DE COORDENADAS & LATITUD & LONGITUD & ALTITUD \\
 Geográficas &
-x \unit{S} &
-x \unit{W} &
-x \unit{msnm} \\
+\luaexec{tex.sprint(f.variables.sistema.sotano.latitud)} \unit{S} &
+\luaexec{tex.sprint(f.variables.sistema.sotano.longitud)} \unit{W} &
+\luaexec{tex.sprint(f.variables.sistema.sotano.altitud)} \unit{msnm} \\
 % ---------
 \SetCell[c=4]{l} OBSERVACIONES \\
 \SetCell[c=4]{l, 17.5cm} \begin{itemize}
@@ -422,8 +422,8 @@ OBSERVACIONES \\
 SEÑALES DEL SENSOR \\
 ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
 NIVELACIÓN MECÁNICA EN EL HORIZONTAL \\
-\SetCell{c} \adjincludegraphics[height=7.5cm]{fotos/sotano/nivelacion1} \\
-\adjincludegraphics[width=\linewidth, height=7.5cm]{fotos/sotano/nivelacion2} \\
+\SetCell{c} \adjincludegraphics[height=7.5cm]{fotos/sotano/nivelacion (1)} \\
+\adjincludegraphics[width=\linewidth, height=7.5cm]{fotos/sotano/nivelacion (2)} \\
 OBSERVACIONES \\
 \begin{itemize}
 	\item Se niveló la horizontal del acelerógrafo mediante el perno de anclaje y la burbuja de nivelación. Se verificó que el sensor de aceleración se encuentra en la horizontal, con una inclinación menor a 0.5 grados.
