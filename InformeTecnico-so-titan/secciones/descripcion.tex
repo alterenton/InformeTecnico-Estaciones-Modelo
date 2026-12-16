@@ -1,0 +1,22 @@
+\section{DESCRIPCIÓN DE LOS INSTRUMENTOS}
+\begin{longtblr}{
+	colspec = {
+		X[1,l]
+		X[3,l]
+	},
+	row{2} = {bg=SuCielo},
+	cell{3-5}{1} = {bg=gray!10},
+	row{Y} = {bg=gray!25}
+}
+\SetCell[r=1,c=2]{l} DESCRIPCIÓN DEL INSTRUMENTO \\
+\SetCell[r=1,c=2]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+MARCA & \luaexec{tex.sprint(f.variables.descripcion.sotano.marca)} \\
+MODELO & \luaexec{tex.sprint(f.variables.descripcion.sotano.modelo)} \\
+SERIE & \luaexec{tex.sprint(f.variables.descripcion.sotano.serie)} \\
+\SetCell[r=1,c=2]{l} OBSERVACIONES \\
+\SetCell[r=1,c=2]{l, 16cm} \begin{itemize}
+	\item Acelerógrafos triaxiales con \luaexec{tex.sprint(f.variables.descripcion.sotano.tecnologia)} de transductores capacitivos
+	\item Topología triaxial - ortogonal
+	\item Módulos de registro y sensores de aceleración integrados
+\end{itemize}
+\end{longtblr}

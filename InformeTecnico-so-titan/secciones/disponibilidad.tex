@@ -1,0 +1,37 @@
+\section{DISPONIBILIDAD DE LOS DATOS}
+\begin{longtblr}{
+    colspec = {
+        X[1.25,c]
+        *{3}{X[1,c]}
+        *{3}{X[1,c]}
+    },
+    row{2,Y} = {bg=SuCielo},
+    row{3-5} = {font=\small},
+    row{3} = {bg=gray!10},
+    row{6} = {bg=gray!25}
+}
+\SetCell[r=1,c=7]{l} DATOS GEOFÍSICOS \\
+\SetCell[r=1,c=7]{l} ACELERÓGRAFO \MakeUppercase{\luaexec{tex.sprint(f.variables.descripcion.sotano.ubicacion)}} \\
+CÓDIGO & SAMPLING & FORMATO & REGISTRO & FECHA & INICIO DATA & FINAL DATA \\
+\SetCell[r=2,c=1]{c}
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.station)}.\luaexec{tex.sprint(f.variables.disponibilidad.sotano.code)}.\luaexec{tex.sprint(f.variables.disponibilidad.sotano.location)} &
+\SetCell[r=2,c=1]{c} 100 &
+\SetCell[r=2,c=1]{c} miniSEED &
+\SetCell[r=2,c=1]{c} Continuo &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} &
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.dia)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.mes)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.anio)} &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} \\
+&&&&
+\luaexec{tex.sprint(f.variables.fecha.doy)} &
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.doy)} &
+\luaexec{tex.sprint(f.variables.fecha.doy)} \\
+\SetCell[r=1,c=7]{l} OBSERVACIONES \\
+\SetCell[r=1,c=7]{l, 17.5cm} \begin{itemize}
+	\item Se descargó un total de \luaexec{tex.sprint(f.variables.disponibilidad.sotano.tamanio)} de data sísmica en modo continuo donde hubo \luaexec{tex.sprint(f.variables.disponibilidad.sotano.archivos)} archivos y \luaexec{tex.sprint(f.variables.disponibilidad.sotano.carpetas)} carpetas correspondientes al período de \luaexec{tex.sprint(f.variables.disponibilidad.sotano.dias)} días [ \luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.dia)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.mes)}/\luaexec{tex.sprint(f.variables.disponibilidad.sotano.inicio.anio)} al \luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} ].
+	\item La información de la data registrada obtuvo una disponibilidad del x \unit{\percent}.
+	\item Se hace entrega de la data copiada a través de un enlace para el ingreso mediante acceso remoto a la nube y su descarga correspondiente si el cliente lo requiere.
+	\item {\bfseries\color{SuAzul} A solicitud del IGP, se deja TODO el registro de la información sísmica para que la entidad reguladora realice el procedimiento de descarga de la información y liberación de memoria.}
+\end{itemize} \\
+\SetCell[r=1,c=7]{l} ENLACE DE DESCARGA \\
+\SetCell[r=1,c=7]{l} \luaexec{tex.sprint(f.variables.disponibilidad.enlace)} \\
+\end{longtblr}

@@ -1,0 +1,15 @@
+\section{FECHA DE INTERVENCIÓN}
+\begin{tblr}{
+	colspec = {
+		*{4}{X[c]}
+	},
+	row{2} = {valign=m, bg=gray!10},
+	row{3} = {valign=m}
+}
+\SetCell[r=1,c=4]{l} FECHA DE INTERVENCIÓN \\
+NOMBRE DEL DOCUMENTO & FECHA PROGRAMADA & ESTADO & TIPO DE INTERVENCIÓN \\
+RPMNTTO-2026-0\luaexec{tex.sprint(f.variables.caratula.nro)} &
+\luaexec{tex.sprint(f.variables.fecha.dia)}/\luaexec{tex.sprint(f.variables.fecha.mes)}/\luaexec{tex.sprint(f.variables.fecha.anio)} &
+Ejecutado &
+Mantenimiento Preventivo \\		
+\end{tblr}
