@@ -15,6 +15,10 @@
 
 \input{secciones/descripcion.tex}
 
-\input{secciones/disponibilidad.tex}
+% \input{secciones/disponibilidad.tex}
+
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.tamanio)} tamaño \\
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.archivos)} archivos \\
+\luaexec{tex.sprint(f.variables.disponibilidad.sotano.carpetas)} carpetas \\
 
 \end{document}

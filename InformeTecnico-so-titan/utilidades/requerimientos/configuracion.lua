@@ -24,7 +24,7 @@ local configuracion = {
                 mes = 11,
                 anio = 2026
             },
-            carpeta = "C:\Users\Hyerson\Documents\Informes_Mantenimientos\RPMNTTO-2026-068__Conecta\EdificioTorreConecta679\Sotano\Datos"
+            carpeta = [[C:\Users\Hyerson\Documents\Informes_Mantenimientos\RPMNTTO-2026-068__Conecta\EdificioTorreConecta679\Sotano\Datos]]
         }
     }
 }

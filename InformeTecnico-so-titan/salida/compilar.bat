@@ -1,0 +1,1 @@
+latexmk -lualatex -outdir=salida main.tex

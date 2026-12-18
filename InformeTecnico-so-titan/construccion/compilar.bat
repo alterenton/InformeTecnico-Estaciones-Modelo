@@ -1,1 +1,0 @@
-latexmk -lualatex -outdir=construccion main.tex

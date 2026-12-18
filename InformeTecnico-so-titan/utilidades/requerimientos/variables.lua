@@ -3,6 +3,8 @@ local configuracion = require("utilidades.requerimientos.configuracion")
 local marcas = require("utilidades.requerimientos.marcas")
 local tecnologias = require("utilidades.requerimientos.tecnologias")
 
+local funciones = require("utilidades.requerimientos.funciones")
+
 local variables = {
     caratula = configuracion.caratula,
     fecha = configuracion.fecha,
@@ -21,7 +23,10 @@ local variables = {
             station = configuracion.disponibilidad.sotano.station,
             code = configuracion.disponibilidad.sotano.code,
             location = configuracion.disponibilidad.sotano.location,
-            inicio = configuracion.disponibilidad.sotano.inicio
+            inicio = configuracion.disponibilidad.sotano.inicio,
+            tamanio = funciones.carpeta(configuracion.disponibilidad.sotano.carpeta).tamanio,
+            archivos = funciones.carpeta(configuracion.disponibilidad.sotano.carpeta).archivos,
+            carpetas = funciones.carpeta(configuracion.disponibilidad.sotano.carpeta).carpetas
         }
     }
 }
